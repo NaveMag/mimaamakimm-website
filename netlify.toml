@@ -1,0 +1,50 @@
+# Netlify configuration file
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Directory to publish (root of the site)
+  publish = "/"
+
+# Redirect www to non-www (or vice versa) - uncomment preferred option
+# [[redirects]]
+#   from = "https://mimaamakimm.com/*"
+#   to = "https://www.mimaamakimm.com/:splat"
+#   status = 301
+#   force = true
+
+[[redirects]]
+  from = "https://www.mimaamakimm.com/*"
+  to = "https://mimaamakimm.com/:splat"
+  status = 301
+  force = true
+
+# Headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets for better performance
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# SPA-style routing for clean URLs (if needed)
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200
