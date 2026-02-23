@@ -7,14 +7,14 @@
 
 # Redirect www to non-www (or vice versa) - uncomment preferred option
 # [[redirects]]
-#   from = "https://mimaamakimm.com/*"
-#   to = "https://www.mimaamakimm.com/:splat"
+#   from = "https://mimaamakim.com/*"
+#   to = "https://www.mimaamakim.com/:splat"
 #   status = 301
 #   force = true
 
 [[redirects]]
-  from = "https://www.mimaamakimm.com/*"
-  to = "https://mimaamakimm.com/:splat"
+  from = "https://www.mimaamakim.com/*"
+  to = "https://mimaamakim.com/:splat"
   status = 301
   force = true
 
